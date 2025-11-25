@@ -20,7 +20,8 @@ var studentsCollection = db.GetCollection<Student>(constants[ConstantsType.Colle
         {{"mobile", ["+79042144491", "+74732575755"]}}
 });*/
 var builder = Builders<Student>.Filter;
-var filter = builder.Eq("LastName", "Starinin");
+const string name = nameof(Student.LastName);
+var filter = builder.Eq(name, "Starinin");
 //var filter = new BsonDocument {{"LastName", "Starinin"}};
 var students = studentsCollection.Find(filter).ToList();
 foreach (var student in students)
